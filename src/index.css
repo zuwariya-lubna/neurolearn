@@ -1,0 +1,176 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,100..900;1,100..900&family=Orbitron:wght@400..900&display=swap');
+
+:root {
+  font-family: 'Exo 2', sans-serif;
+  background-color: #050A1A;
+  color: #ffffff;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Orbitron', sans-serif;
+}
+
+/* Starfield background */
+.starfield {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -10;
+  background: radial-gradient(ellipse at bottom, #090e1f 0%, #03050c 100%);
+  overflow: hidden;
+}
+
+.stars {
+  background: transparent url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200"><circle cx="10" cy="30" r="1.2" fill="white" opacity="0.9"/><circle cx="50" cy="80" r="1.5" fill="%2300D4FF" opacity="0.6"/><circle cx="120" cy="40" r="1" fill="white" opacity="0.9"/><circle cx="150" cy="130" r="2.2" fill="%237B2FFF" opacity="0.7"/><circle cx="80" cy="170" r="1" fill="white" opacity="0.7"/><circle cx="180" cy="180" r="1.5" fill="white" opacity="0.8"/></svg>') repeat;
+  width: 200%;
+  height: 200%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  animation: moveStars 180s linear infinite;
+  opacity: 0.55;
+}
+
+@keyframes moveStars {
+  from {
+    transform: translate(0, 0);
+  }
+  to {
+    transform: translate(-50%, -50%);
+  }
+}
+
+/* Glassmorphism card */
+.glass-card {
+  background: rgba(5, 10, 26, 0.45);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(0, 212, 255, 0.15);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
+}
+
+.glass-card:hover {
+  border-color: rgba(0, 212, 255, 0.3);
+  box-shadow: 0 8px 32px 0 rgba(0, 212, 255, 0.08);
+}
+
+.glass-card-purple {
+  background: rgba(5, 10, 26, 0.45);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(123, 47, 255, 0.15);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
+}
+
+.glass-card-purple:hover {
+  border-color: rgba(123, 47, 255, 0.3);
+  box-shadow: 0 8px 32px 0 rgba(123, 47, 255, 0.08);
+}
+
+/* Glowing text */
+.text-glow-blue {
+  text-shadow: 0 0 10px rgba(0, 212, 255, 0.6);
+}
+
+.text-glow-purple {
+  text-shadow: 0 0 10px rgba(123, 47, 255, 0.6);
+}
+
+/* Neon buttons */
+.btn-neon {
+  background: linear-gradient(135deg, #00D4FF 0%, #7B2FFF 100%);
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  box-shadow: 0 4px 14px 0 rgba(0, 212, 255, 0.25);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-neon::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -50%;
+  width: 200%;
+  height: 100%;
+  background: linear-gradient(
+    to right,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.25) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: skewX(-25deg);
+  transition: 0.75s;
+  opacity: 0;
+}
+
+.btn-neon:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px 0 rgba(123, 47, 255, 0.45);
+}
+
+.btn-neon:hover::after {
+  left: 125%;
+  opacity: 1;
+}
+
+/* Pulsing element */
+.pulse-glow-blue {
+  animation: pulseBlue 2s infinite alternate;
+}
+
+@keyframes pulseBlue {
+  0% {
+    box-shadow: 0 0 5px rgba(0, 212, 255, 0.3);
+  }
+  100% {
+    box-shadow: 0 0 15px rgba(0, 212, 255, 0.6);
+  }
+}
+
+/* Animated Shimmer Progress Bar */
+.progress-neon-fill {
+  background: linear-gradient(90deg, #00D4FF 0%, #7B2FFF 50%, #00D4FF 100%);
+  background-size: 200% 100%;
+  animation: progressShimmer 2s infinite linear;
+}
+
+@keyframes progressShimmer {
+  0% {
+    background-position: 0% 0%;
+  }
+  100% {
+    background-position: -200% 0%;
+  }
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #050A1A;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 212, 255, 0.25);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(123, 47, 255, 0.45);
+}
+
+/* CSS for tooltip and absolute elements */
+.satellite-label {
+  pointer-events: none;
+  font-size: 11px;
+  font-weight: 600;
+  text-shadow: 0 0 4px rgba(0, 0, 0, 0.9);
+  transition: transform 0.05s linear;
+}
